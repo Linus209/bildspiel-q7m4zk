@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="apple-mobile-web-app-title" content="Bilderrätsel">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<title>Bilderrätsel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- START -->
+  <section id="home" class="screen active">
+    <div class="home-inner">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="116" height="116"><defs>
+          <radialGradient id="ig" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#f59e0b"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="56" fill="#16263f" stroke="#2c4468" stroke-width="3"/>
+          <path d="M12 60 Q60 14 108 60 Q60 106 12 60Z" fill="#0b1424" stroke="#ffd166" stroke-width="3"/>
+          <circle cx="60" cy="60" r="26" fill="url(#ig)"/>
+          <ellipse cx="60" cy="60" rx="7" ry="20" fill="#0b1424"/>
+          <circle cx="68" cy="50" r="5" fill="#fff" opacity=".85"/>
+        </svg>
+      </div>
+      <h1 id="appTitle">Bilderrätsel</h1>
+      <p class="sub" data-i="tagline"></p>
+      <button class="btn primary big" id="btnPlay"></button>
+      <button class="btn big" id="btnLevels" data-i="allLevels"></button>
+      <div class="row">
+        <button class="btn small" id="btnSettings" data-i="settings"></button>
+        <button class="btn small" id="btnInfo" data-i="info"></button>
+      </div>
+      <p class="stats" id="homeStats"></p>
+    </div>
+  </section>
+
+  <!-- LEVEL-AUSWAHL -->
+  <section id="levels" class="screen">
+    <header class="bar">
+      <button class="icon" id="levelsBack" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 data-i="allLevels"></h2>
+      <span class="bar-stars" id="levelsStars"></span>
+    </header>
+    <div class="scroll" id="levelGrid"></div>
+  </section>
+
+  <!-- SPIEL -->
+  <section id="game" class="screen">
+    <header class="bar game-bar">
+      <button class="icon" id="gameBack" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="lvl"><b id="gLevel"></b><small id="gTier"></small></div>
+      <div class="counter" id="gCounter" aria-live="polite">0/10</div>
+      <button class="icon hintbtn" id="btnHint" aria-label="Hinweis"><svg viewBox="0 0 24 24"><path d="M9 21h6M10 17h4M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><i id="hintCount">3</i></button>
+    </header>
+    <div id="board">
+      <div id="world">
+        <img id="imgA" alt="" draggable="false">
+        <img id="imgB" alt="" draggable="false">
+        <div id="marks"></div>
+        <div class="sep"></div>
+      </div>
+      <div id="loading" class="loading"><div class="spin"></div></div>
+      <div class="zoomctl">
+        <button class="icon sm" id="zIn" aria-label="Zoom +">+</button>
+        <button class="icon sm" id="zOut" aria-label="Zoom -">−</button>
+      </div>
+      <div class="tag top" data-i="original"></div>
+      <div class="tag bot" data-i="variant"></div>
+    </div>
+    <footer class="foot"><span id="gMist"></span><span id="gMsg"></span></footer>
+  </section>
+
+  <!-- GEWONNEN -->
+  <div id="win" class="modal">
+    <div class="sheet center">
+      <h2 id="winTitle"></h2>
+      <div class="stars big" id="winStars"></div>
+      <p id="winInfo"></p>
+      <button class="btn primary big" id="winNext"></button>
+      <button class="btn big" id="winRetry" data-i="replay"></button>
+      <button class="btn small" id="winMenu" data-i="allLevels"></button>
+    </div>
+  </div>
+
+  <!-- EINSTELLUNGEN -->
+  <div id="settingsM" class="modal">
+    <div class="sheet">
+      <h2 data-i="settings"></h2>
+      <label class="switch"><span data-i="sound"></span><input type="checkbox" id="optSound"><i></i></label>
+      <label class="switch"><span data-i="haptics"></span><input type="checkbox" id="optHaptics"><i></i></label>
+      <button class="btn danger" id="btnReset" data-i="reset"></button>
+      <button class="btn" data-close data-i="close"></button>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div id="infoM" class="modal">
+    <div class="sheet">
+      <h2 data-i="info"></h2>
+      <div class="infotext" id="infoText"></div>
+      <button class="btn" data-close data-i="close"></button>
+    </div>
+  </div>
+</div>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
